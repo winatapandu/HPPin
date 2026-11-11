@@ -1,9 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Menyimpan informasi produk dan komponen biaya produksinya.
- */
 public class Produk {
     private int id;
     private String nama;
