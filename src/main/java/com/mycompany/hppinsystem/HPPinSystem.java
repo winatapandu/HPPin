@@ -2,9 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Mengatur menu dan proses utama sistem HPPin.
- */
 public class HPPinSystem {
     private final Scanner input;
     private final List<Produk> daftarProduk;
@@ -248,7 +245,6 @@ public class HPPinSystem {
                     return nilai;
                 }
             } catch (NumberFormatException ignored) {
-                // Tampilkan pesan validasi di bawah.
             }
             System.out.println("Masukkan angka yang valid dan tidak boleh negatif.");
         }
