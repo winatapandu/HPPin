@@ -1,9 +1,6 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Menyimpan ringkasan hasil perhitungan HPP.
- */
 public class RiwayatPerhitungan {
     private final String namaProduk;
     private final double totalBiaya;
