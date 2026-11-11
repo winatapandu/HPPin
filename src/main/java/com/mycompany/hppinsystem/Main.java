@@ -1,8 +1,5 @@
 import java.util.Scanner;
 
-/**
- * Main class: membuat object sistem dan menjalankan aplikasi.
- */
 public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
