@@ -1,3 +1,7 @@
+/**
+ * Subclass biaya bahan baku.
+ * Biaya dihitung dari jumlah pemakaian dikali harga satuan.
+ */
 public class BiayaBahanBaku extends KomponenBiaya {
     private double jumlahPemakaian;
     private double hargaSatuan;

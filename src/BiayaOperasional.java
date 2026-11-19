@@ -1,7 +1,8 @@
+/**
+ * Subclass biaya operasional dengan nilai biaya langsung.
+ */
 public class BiayaOperasional extends KomponenBiaya {
     private double nominal;
-    
-//    test
 
     public BiayaOperasional(String keterangan, double nominal) {
         super(keterangan);

@@ -1,3 +1,7 @@
+/**
+ * Superclass untuk seluruh jenis biaya produksi.
+ * Menerapkan encapsulation melalui atribut private dan getter/setter.
+ */
 public abstract class KomponenBiaya {
     private String keterangan;
 
