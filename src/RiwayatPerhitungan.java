@@ -25,7 +25,7 @@ public class RiwayatPerhitungan {
     public String getRingkasan() {
         Locale id = Locale.forLanguageTag("id-ID");
         StringBuilder sb = new StringBuilder();
-        sb.append("----------------------------------------\n");
+        sb.append("----------------------------------------");
         sb.append("Waktu             : ").append(waktu).append("\n");
         sb.append("Nama Produk       : ").append(namaProduk).append("\n");
         sb.append(String.format(id, "Total Biaya       : Rp%,.2f%n", totalBiaya));
