@@ -2,9 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Mengatur menu dan proses utama sistem HPPin.
- */
 public class HPPinSystem {
     private final Scanner input;
     private final List<Produk> daftarProduk;
@@ -41,7 +38,7 @@ public class HPPinSystem {
                     tampilkanRiwayat();
                     break;
                 case 0:
-                    System.out.println("\nTerima kasih telah menggunakan HPPin.");
+                    System.out.println("Terima kasih telah menggunakan HPPin.");
                     break;
                 default:
                     System.out.println("Pilihan tidak tersedia. Silakan pilih kembali.");
@@ -50,7 +47,7 @@ public class HPPinSystem {
     }
 
     private void tampilkanMenu() {
-        System.out.println("\n========================================");
+        System.out.println("========================================");
         System.out.println("             SISTEM HPPin");
         System.out.println(" Perhitungan HPP dan Rekomendasi Harga");
         System.out.println("========================================");
@@ -64,7 +61,7 @@ public class HPPinSystem {
     }
 
     private void tambahProduk() {
-        System.out.println("\n--- TAMBAH PRODUK ---");
+        System.out.println("--- TAMBAH PRODUK ---");
         String nama = bacaTeks("Nama produk: ");
         int jumlah = bacaIntPositif("Jumlah produk yang dihasilkan: ");
 
@@ -78,7 +75,7 @@ public class HPPinSystem {
     }
 
     private void tampilkanProduk() {
-        System.out.println("\n--- DAFTAR PRODUK ---");
+        System.out.println("--- DAFTAR PRODUK ---");
         if (daftarProduk.isEmpty()) {
             System.out.println("Belum ada produk. Tambahkan produk terlebih dahulu.");
             return;
@@ -93,7 +90,7 @@ public class HPPinSystem {
     }
 
     private void tambahBiaya() {
-        System.out.println("\n--- TAMBAH BIAYA PRODUKSI ---");
+        System.out.println("--- TAMBAH BIAYA PRODUKSI ---");
         Produk produk = pilihProduk();
         if (produk == null) {
             return;
@@ -139,7 +136,7 @@ public class HPPinSystem {
     }
 
     private void hitungHPP() {
-        System.out.println("\n--- PERHITUNGAN HPP ---");
+        System.out.println("--- PERHITUNGAN HPP ---");
         Produk produk = pilihProduk();
         if (produk == null) {
             return;

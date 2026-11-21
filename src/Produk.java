@@ -1,9 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Menyimpan informasi produk dan komponen biaya produksinya.
- */
 public class Produk {
     private int id;
     private String nama;
@@ -79,7 +76,6 @@ public class Produk {
         return hitungHPP() * (1 + persentaseKeuntungan / 100.0);
     }
 
-    /** Teks yang tampil pada ComboBox pilihan produk di GUI. */
     @Override
     public String toString() {
         return "ID " + id + " - " + nama + " (" + jumlahProduksi + " unit)";

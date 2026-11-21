@@ -21,16 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Antarmuka grafis (GUI) HPPin berbasis JavaFX.
- *
- * Tahap 1 : Layout (GridPane, VBox, HBox) + form input (Label, TextField, Button).
- * Tahap 2 : Event handling dengan setOnAction().
- * Tahap 3 : Validasi input (Alert untuk kolom kosong, try-catch untuk format angka).
- *
- * Seluruh logika perhitungan tetap memakai kelas OOP yang sudah ada
- * (Produk, KomponenBiaya + subclass-nya, RiwayatPerhitungan).
- */
+
 public class HPPinApp extends Application {
 
     private static final String BAHAN = "Bahan Baku";
@@ -39,17 +30,14 @@ public class HPPinApp extends Application {
 
     private static final Locale ID = Locale.forLanguageTag("id-ID");
 
-    // ===== Data (disimpan selama aplikasi berjalan) =====
     private final ObservableList<Produk> daftarProduk = FXCollections.observableArrayList();
     private final List<RiwayatPerhitungan> riwayat = new ArrayList<>();
     private int nomorProduk = 1;
 
-    // ===== Komponen tab Produk =====
     private TextField tfNamaProduk;
     private TextField tfJumlahProduk;
     private TextArea taDaftarProduk;
 
-    // ===== Komponen tab Biaya =====
     private ComboBox<Produk> cbProdukBiaya;
     private ComboBox<String> cbJenisBiaya;
     private Label lblBiaya1;
@@ -60,12 +48,10 @@ public class HPPinApp extends Application {
     private TextField tfBiaya3;
     private TextArea taDaftarBiaya;
 
-    // ===== Komponen tab Hitung HPP =====
     private ComboBox<Produk> cbProdukHitung;
     private TextField tfTarget;
     private TextArea taHasil;
 
-    // ===== Komponen tab Riwayat =====
     private TextArea taRiwayat;
 
     @Override
@@ -98,11 +84,6 @@ public class HPPinApp extends Application {
         return tab;
     }
 
-    // =====================================================================
-    // TAHAP 1: DESAIN ANTARMUKA
-    // =====================================================================
-
-    /** Tab 1: form tambah produk (GridPane) + daftar produk. */
     private VBox buatTabProduk() {
         tfNamaProduk = new TextField();
         tfNamaProduk.setPromptText("contoh: Keripik Singkong");
@@ -112,7 +93,6 @@ public class HPPinApp extends Application {
         Button btnTambah = new Button("Tambah Produk");
         Button btnBersihkan = new Button("Bersihkan");
 
-        // Tahap 2: event handling
         btnTambah.setOnAction(e -> aksiTambahProduk());
         btnBersihkan.setOnAction(e -> {
             tfNamaProduk.clear();
@@ -135,8 +115,7 @@ public class HPPinApp extends Application {
         box.getChildren().addAll(form, new Label("Daftar produk:"), taDaftarProduk);
         return box;
     }
-
-    /** Tab 2: form tambah biaya produksi. Label/field berubah sesuai jenis biaya. */
+    
     private VBox buatTabBiaya() {
         cbProdukBiaya = new ComboBox<>();
         cbProdukBiaya.setItems(daftarProduk);
@@ -158,7 +137,6 @@ public class HPPinApp extends Application {
         Button btnTambah = new Button("Tambah Biaya");
         Button btnBersihkan = new Button("Bersihkan");
 
-        // Tahap 2: event handling
         cbProdukBiaya.setOnAction(e -> perbaruiDaftarBiaya());
         cbJenisBiaya.setOnAction(e -> sesuaikanFormBiaya());
         btnTambah.setOnAction(e -> aksiTambahBiaya());
@@ -189,7 +167,6 @@ public class HPPinApp extends Application {
         return box;
     }
 
-    /** Tab 3: input target keuntungan dan hasil perhitungan HPP. */
     private VBox buatTabHitung() {
         cbProdukHitung = new ComboBox<>();
         cbProdukHitung.setItems(daftarProduk);
@@ -218,7 +195,6 @@ public class HPPinApp extends Application {
         return box;
     }
 
-    /** Tab 4: riwayat perhitungan. */
     private VBox buatTabRiwayat() {
         taRiwayat = buatTextAreaHasil();
 
@@ -249,22 +225,16 @@ public class HPPinApp extends Application {
         return area;
     }
 
-    // =====================================================================
-    // TAHAP 2 + 3: EVENT HANDLING DAN VALIDASI
-    // =====================================================================
-
     private void aksiTambahProduk() {
         String nama = tfNamaProduk.getText().trim();
         String jumlahTeks = tfJumlahProduk.getText().trim();
 
-        // Validasi 1: kolom kosong -> Alert peringatan
         if (nama.isEmpty() || jumlahTeks.isEmpty()) {
             tampilkanAlert(AlertType.WARNING, "Data belum lengkap",
                     "Nama produk dan jumlah produksi wajib diisi.");
             return;
         }
 
-        // Validasi 2: format angka -> try-catch
         try {
             int jumlah = parseBulat(jumlahTeks, "Jumlah produksi");
             Produk produk = new Produk(nomorProduk, nama, jumlah);
@@ -297,16 +267,14 @@ public class HPPinApp extends Application {
         String t2 = tfBiaya2.getText().trim();
         String t3 = tfBiaya3.getText().trim();
 
-        // Validasi 1: kolom kosong -> Alert peringatan
         if (t1.isEmpty() || t2.isEmpty() || (butuhKolom3 && t3.isEmpty())) {
             tampilkanAlert(AlertType.WARNING, "Data belum lengkap",
                     "Semua kolom pada form biaya wajib diisi.");
             return;
         }
 
-        // Validasi 2: format angka -> try-catch
         try {
-            KomponenBiaya biaya; // referensi superclass (polymorphism)
+            KomponenBiaya biaya; 
             switch (jenis) {
                 case BAHAN:
                     biaya = new BiayaBahanBaku(t1,
@@ -361,18 +329,18 @@ public class HPPinApp extends Application {
             double target = parseDesimal(targetTeks, "Target keuntungan");
             double total = produk.hitungTotalBiaya();
             double hpp = produk.hitungHPP();
-            double hargaJual = produk.hitungHargaJual(target); // melempar exception jika negatif
+            double hargaJual = produk.hitungHargaJual(target); 
             double untungPerUnit = hargaJual - hpp;
 
             StringBuilder sb = new StringBuilder();
             sb.append("Produk              : ").append(produk.getNama()).append("\n");
             sb.append("Jumlah produksi     : ").append(produk.getJumlahProduksi()).append("\n");
-            sb.append("----------------------------------------\n");
+            sb.append("----------------------------------------");
             for (KomponenBiaya b : produk.getDaftarBiaya()) {
                 sb.append(String.format(ID, "%-14s %-18s Rp%,.2f%n",
                         b.getJenisBiaya(), b.getKeterangan(), b.hitungBiaya()));
             }
-            sb.append("----------------------------------------\n");
+            sb.append("----------------------------------------");
             sb.append(String.format(ID, "Total biaya produksi: Rp%,.2f%n", total));
             sb.append(String.format(ID, "HPP per unit        : Rp%,.2f%n", hpp));
             sb.append(String.format(ID, "Target keuntungan   : %.2f%%%n", target));
@@ -391,11 +359,6 @@ public class HPPinApp extends Application {
         }
     }
 
-    // =====================================================================
-    // METHOD BANTU
-    // =====================================================================
-
-    /** Mengubah label/kolom form biaya sesuai jenis biaya yang dipilih. */
     private void sesuaikanFormBiaya() {
         String jenis = cbJenisBiaya.getValue();
         if (BAHAN.equals(jenis)) {
@@ -460,7 +423,7 @@ public class HPPinApp extends Application {
             sb.append(String.format(ID, "%-14s %-18s Rp%,.2f%n",
                     b.getJenisBiaya(), b.getKeterangan(), b.hitungBiaya()));
         }
-        sb.append("----------------------------------------\n");
+        sb.append("----------------------------------------");
         sb.append(String.format(ID, "Total: Rp%,.2f%n", produk.hitungTotalBiaya()));
         taDaftarBiaya.setText(sb.toString());
         perbaruiDaftarProduk(); // jumlah komponen biaya ikut diperbarui
@@ -479,7 +442,7 @@ public class HPPinApp extends Application {
         taRiwayat.setText(sb.toString());
     }
 
-    /** Mengubah teks menjadi bilangan bulat; melempar NumberFormatException berpesan jelas. */
+
     private int parseBulat(String teks, String namaField) {
         try {
             return Integer.parseInt(teks.trim());
@@ -488,7 +451,6 @@ public class HPPinApp extends Application {
         }
     }
 
-    /** Mengubah teks menjadi bilangan desimal; koma dianggap titik desimal. */
     private double parseDesimal(String teks, String namaField) {
         try {
             double nilai = Double.parseDouble(teks.trim().replace(",", "."));

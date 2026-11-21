@@ -1,6 +1,3 @@
-/**
- * Subclass biaya tenaga kerja.
- */
 public class BiayaTenagaKerja extends KomponenBiaya {
     private double jumlahJam;
     private double upahPerJam;

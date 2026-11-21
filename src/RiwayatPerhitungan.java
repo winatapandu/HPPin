@@ -2,9 +2,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/**
- * Menyimpan ringkasan hasil perhitungan HPP.
- */
 public class RiwayatPerhitungan {
     private final String namaProduk;
     private final double totalBiaya;
@@ -24,7 +21,7 @@ public class RiwayatPerhitungan {
         this.waktu = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
     }
 
-    /** Ringkasan riwayat dalam bentuk teks (dipakai GUI maupun console). */
+
     public String getRingkasan() {
         Locale id = Locale.forLanguageTag("id-ID");
         StringBuilder sb = new StringBuilder();
