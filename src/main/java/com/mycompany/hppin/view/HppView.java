@@ -21,6 +21,10 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.util.List;
 
+/**
+ * View JavaFX HPPin. Kelas ini hanya mengatur tampilan dan meneruskan event
+ * pengguna kepada HppController; perhitungan bisnis berada di Model.
+ */
 public class HppView extends Application {
     private static final int WINDOW_WIDTH = 780;
     private static final int WINDOW_HEIGHT = 600;
@@ -44,7 +48,9 @@ public class HppView extends Application {
     private final TextArea historyOutput = new TextArea();
 
     /**
-     * buat nampilin jendela utama aplikasi
+     * Menampilkan jendela utama aplikasi.
+     *
+     * @param stage jendela utama JavaFX
      */
     @Override
     public void start(Stage stage) {
